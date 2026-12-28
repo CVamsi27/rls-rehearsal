@@ -66,6 +66,7 @@ export function parseArgs(argv: readonly string[]): Options {
     force: false,
   };
 
+  const seenValues = new Set<string>();
   let commandSeen = false;
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index]!;
@@ -87,6 +88,8 @@ export function parseArgs(argv: readonly string[]): Options {
         continue;
       }
       if (VALUE_FLAGS.has(argument)) {
+        if (seenValues.has(argument)) throw new UsageError(`Duplicate option ${argument}`);
+        seenValues.add(argument);
         const [value, next] = takeValue(argv, index, argument);
         if (argument === '--config') options.configPath = value;
         if (argument === '--database-url') options.databaseUrl = value;
