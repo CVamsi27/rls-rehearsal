@@ -87,3 +87,14 @@ test('an invalid config exits 2 with the field path', async () => {
   assert.equal(result.code, 2);
   assert.match(result.stderr, /resources\.items\.table/);
 });
+
+test('rejects shadowed inputs without echoing option values', async () => {
+  for (const flag of ['--config', '--out', '--database-url', '--admin-url', '--format']) {
+    const value = flag === '--format' ? 'md' : 'privateMarker';
+    const result = await run(['run', flag, value, flag, value, '--help']);
+    assert.equal(result.code, 2, flag);
+    assert.match(result.stderr, new RegExp('Duplicate option ' + flag));
+    assert.doesNotMatch(result.stderr, /privateMarker/);
+  }
+  assert.equal((await run(['run', '--format', 'json,junit', '--help'])).code, 0);
+});

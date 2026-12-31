@@ -145,6 +145,8 @@ rls-rehearsal run --config rls-rehearsal.config.json --format json,md,junit --ou
 | `--allow-remote` | off | Permit a non-loopback host. |
 | `--allow-privileged` | off | Permit a superuser or `BYPASSRLS` tested role. |
 
+Supply each value option once. Use `--format json,junit` for multiple reports. A repeated path, database URL or format option exits 2 before connecting and reports only the flag name.
+
 ### `doctor`
 
 Validates the connection, role membership, table existence, RLS flags, policies and `SELECT` grants. It exits `1` when it finds an error.
